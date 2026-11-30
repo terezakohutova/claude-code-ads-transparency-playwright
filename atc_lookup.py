@@ -59,10 +59,14 @@ def lookup(page, domain, region, fmt):
     res = page.evaluate(EXTRACT)
     res["domain"] = domain
     res["rateLimited"] = res["rateLimited"] or status.get("code") == 429
-    if res["rateLimited"]:
-        res["note"] = "rate limited: an empty result here is a weak signal, retry later"
+    if res["rateLimited"] or res["loadError"]:
+        # never report a zero (or anything) from a page that did not load its data
+        res.update(adCount=None, empty=False, advertisers=[], verified=[])
+        res["note"] = "rate limited or failed to load: no result, retry later"
     elif res["adCount"] is None:
         res["note"] = "no count found on the page; check it by hand"
+    elif res["warnings"]:
+        res["note"] = "; ".join(res["warnings"])
     return res
 
 

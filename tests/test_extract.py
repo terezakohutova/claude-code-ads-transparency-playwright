@@ -68,6 +68,46 @@ class ExtractTest(unittest.TestCase):
         self.assertIsNone(r["adCount"])
         self.assertFalse(r["empty"])
 
+    def test_format_filter_page(self):
+        # saved live with format=VIDEO: the filter row reads "Video / close" instead of "All formats"
+        r = self.run_on(page_text("domain-format-video.txt"))
+        self.assertEqual(r["adCount"], "~300")
+        self.assertEqual(r["advertisers"], ["Al Futtaim Trading L.L.C", "WPP Media Poland Sp. z o.o.", "Jellyfish U.K. Ltd"])
+        self.assertNotIn("Jellyfish U.K. Ltd", r["verified"])
+        self.assertEqual(r["warnings"], [])
+
+    def test_failed_data_load_gives_no_result(self):
+        base = page_text("domain-multi.txt")
+        cards = base[base.index("All formats\n") + len("All formats\n"):base.index("See all ads")]
+        r = self.run_on(base.replace(cards, "Trouble loading ads\nTry refreshing the page\n"))
+        self.assertTrue(r["loadError"])
+        self.assertIsNone(r["adCount"])
+        self.assertEqual(r["advertisers"], [])
+
+    def test_unknown_icons_and_stray_counts_are_not_read(self):
+        base = page_text("domain-multi.txt")
+        r = self.run_on(base.replace("Dentsu Czech Republic s.r.o.\n", "play_arrow\nmore_vert\nDentsu Czech Republic s.r.o.\n", 1)
+                        .replace("Ads shown in Europe", "Ads shown in Europe\n0 ads\n3 ads"))
+        self.assertEqual(r["adCount"], "~2K")
+        self.assertFalse(r["empty"])
+        self.assertNotIn("play_arrow", r["advertisers"])
+        self.assertIn("Dentsu Czech Republic s.r.o.", r["advertisers"])
+
+    def test_reworded_count_gives_null_and_warning(self):
+        r = self.run_on(page_text("domain-multi.txt").replace("~2K ads", "~2K results"))
+        self.assertIsNone(r["adCount"])
+        self.assertTrue(r["warnings"])
+
+    def test_advertiser_named_like_an_error_is_not_a_rate_limit(self):
+        r = self.run_on(page_text("domain-multi.txt").replace("Dentsu Czech Republic s.r.o.", "Unusual Traffic Ltd"))
+        self.assertFalse(r["rateLimited"])
+        self.assertIn("Unusual Traffic Ltd", r["advertisers"])
+
+    def test_missing_end_marker_warns(self):
+        base = page_text("domain-multi.txt")
+        r = self.run_on(base.replace("See all ads", "").replace("Discover more on related sites", ""))
+        self.assertTrue(any("not found" in w for w in r["warnings"]))
+
 
 if __name__ == "__main__":
     unittest.main()

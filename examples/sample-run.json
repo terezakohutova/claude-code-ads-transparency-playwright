@@ -3,16 +3,19 @@
     "query": "ikea.com",
     "adCount": "~2K",
     "advertisers": [
-      "IKEA Bratislava, s.r.o.",
-      "Dentsu Czech Republic s.r.o.",
-      "WPP Media Poland Sp. z o.o."
+      "Al Futtaim Trading L.L.C",
+      "WPP Media Poland Sp. z o.o.",
+      "IKEA Bratislava, s.r.o."
     ],
     "verified": [
-      "IKEA Bratislava, s.r.o.",
-      "WPP Media Poland Sp. z o.o."
+      "Al Futtaim Trading L.L.C",
+      "WPP Media Poland Sp. z o.o.",
+      "IKEA Bratislava, s.r.o."
     ],
     "empty": false,
     "rateLimited": false,
+    "loadError": false,
+    "warnings": [],
     "domain": "ikea.com"
   },
   {
@@ -26,6 +29,8 @@
     ],
     "empty": false,
     "rateLimited": false,
+    "loadError": false,
+    "warnings": [],
     "domain": "lidl.cz"
   },
   {
@@ -35,6 +40,8 @@
     "verified": [],
     "empty": true,
     "rateLimited": false,
+    "loadError": false,
+    "warnings": [],
     "domain": "this-domain-surely-has-no-ads-12345.cz"
   }
 ]
