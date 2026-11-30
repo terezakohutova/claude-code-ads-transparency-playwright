@@ -103,6 +103,29 @@ class ExtractTest(unittest.TestCase):
         self.assertFalse(r["rateLimited"])
         self.assertIn("Unusual Traffic Ltd", r["advertisers"])
 
+    def test_round_two_cases(self):
+        base = page_text("domain-multi.txt")
+        # a one-word lowercase advertiser is a name, not an icon
+        r = self.run_on(base.replace("Dentsu Czech Republic s.r.o.", "notino"))
+        self.assertIn("notino", r["advertisers"])
+        # status wording inside an advertiser name is not a status
+        r = self.run_on(base.replace("Dentsu Czech Republic s.r.o.", "Something Went Wrong Records"))
+        self.assertFalse(r["loadError"])
+        self.assertEqual(r["adCount"], "~2K")
+        r = self.run_on(base.replace("Dentsu Czech Republic s.r.o.", "No Results Media"))
+        self.assertIn("No Results Media", r["advertisers"])
+        self.assertEqual(r["warnings"], [])
+        # "0 ads" above real cards is a contradiction and says so
+        r = self.run_on(base.replace("~2K ads", "0 ads"))
+        self.assertTrue(any("count is 0" in w for w in r["warnings"]))
+        # "No ads to show" next to a real count is flagged
+        r = self.run_on(base.replace("See all ads", "No ads to show\nSee all ads"))
+        self.assertTrue(any("empty-result" in w for w in r["warnings"]))
+        # a stray count line above the real one is never the query
+        r = self.run_on(base.replace("~2K ads", "3 ads\n~2K ads"))
+        self.assertEqual(r["adCount"], "~2K")
+        self.assertNotEqual(r["query"], "3 ads")
+
     def test_missing_end_marker_warns(self):
         base = page_text("domain-multi.txt")
         r = self.run_on(base.replace("See all ads", "").replace("Discover more on related sites", ""))

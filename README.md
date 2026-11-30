@@ -47,7 +47,7 @@ With the [Playwright MCP server](https://github.com/microsoft/playwright-mcp), w
 python -m unittest discover -s tests -v
 ```
 
-Offline: `extract.js` runs in headless Chromium on the saved text of three real result pages ([tests/fixtures/](tests/fixtures): several advertisers, no ads, a format filter) and on built cases: a count with a no-break space ("1 234 ads"), a single ad, "10 ads" (which an early version read as an empty result), a rate-limit page, a "Trouble loading ads" page, stray "0 ads" and "3 ads" lines elsewhere on the page, unknown icon names among the cards, a reworded count, an advertiser called "Unusual Traffic Ltd" and a page with the end of the cards missing. Most of those came from a blind review of the first version. CI runs them on Linux and Windows.
+Offline: `extract.js` runs in headless Chromium on the saved text of three real result pages ([tests/fixtures/](tests/fixtures): several advertisers, no ads, a format filter) and on built cases: a count with a no-break space ("1 234 ads"), a single ad, "10 ads" (which an early version read as an empty result), a rate-limit page, a "Trouble loading ads" page, stray "0 ads" and "3 ads" lines elsewhere on the page, unknown icon names among the cards, a reworded count, an advertiser called "Unusual Traffic Ltd" and a page with the end of the cards missing, a one-word lowercase advertiser name, advertiser names that contain status wording ("Something Went Wrong Records", "No Results Media") and a "0 ads" count above real cards. Most of those came from two rounds of blind review. CI runs them on Linux and Windows.
 
 ## Limits
 
