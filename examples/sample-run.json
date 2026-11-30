@@ -1,0 +1,40 @@
+[
+  {
+    "query": "ikea.com",
+    "adCount": "~2K",
+    "advertisers": [
+      "IKEA Bratislava, s.r.o.",
+      "Dentsu Czech Republic s.r.o.",
+      "WPP Media Poland Sp. z o.o."
+    ],
+    "verified": [
+      "IKEA Bratislava, s.r.o.",
+      "WPP Media Poland Sp. z o.o."
+    ],
+    "empty": false,
+    "rateLimited": false,
+    "domain": "ikea.com"
+  },
+  {
+    "query": "lidl.cz",
+    "adCount": "~5K",
+    "advertisers": [
+      "Lidl Česká republika s.r.o."
+    ],
+    "verified": [
+      "Lidl Česká republika s.r.o."
+    ],
+    "empty": false,
+    "rateLimited": false,
+    "domain": "lidl.cz"
+  },
+  {
+    "query": "this-domain-surely-has-no-ads-12345.cz",
+    "adCount": "0",
+    "advertisers": [],
+    "verified": [],
+    "empty": true,
+    "rateLimited": false,
+    "domain": "this-domain-surely-has-no-ads-12345.cz"
+  }
+]

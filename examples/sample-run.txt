@@ -1,0 +1,3 @@
+ikea.com: ~2K ads in CZ; advertisers: IKEA Bratislava, s.r.o. (verified), Dentsu Czech Republic s.r.o., WPP Media Poland Sp. z o.o. (verified)
+lidl.cz: ~5K ads in CZ; advertisers: Lidl Česká republika s.r.o. (verified)
+this-domain-surely-has-no-ads-12345.cz: 0 ads in CZ; advertisers: -
