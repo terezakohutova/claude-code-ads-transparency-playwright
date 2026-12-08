@@ -1,4 +1,4 @@
-<img src=".github/brand/header.png" alt="Acc. No. 010 · Ads Transparency Lookup: Competitor ad counts and advertisers from Google's Ads Transparency Center, in a clean logged-out browser." width="100%">
+<img src=".github/brand/header.png" alt="Ads Transparency Lookup: Competitor ad counts and advertisers from Google's Ads Transparency Center, in a clean logged-out browser." width="100%">
 
 # Google Ads Transparency Center from a clean Playwright browser
 
@@ -62,4 +62,4 @@ MIT, see [LICENSE](LICENSE).
 
 ---
 
-<sub>Acc. No. 010 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
+<sub>Part of <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
