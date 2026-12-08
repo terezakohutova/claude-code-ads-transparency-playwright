@@ -1,3 +1,5 @@
+<img src=".github/brand/header.png" alt="Acc. No. 010 · Ads Transparency Lookup: Competitor ad counts and advertisers from Google's Ads Transparency Center, in a clean logged-out browser." width="100%">
+
 # Google Ads Transparency Center from a clean Playwright browser
 
 For a competitor check I want two numbers per competitor: roughly how many ads they run in a country, and which advertiser accounts run them. Google publishes both in the [Ads Transparency Center](https://adstransparency.google.com). Getting them from a Claude Code agent took three wrong turns first:
@@ -57,3 +59,7 @@ Offline: `extract.js` runs in headless Chromium on the saved text of three real 
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+<sub>Acc. No. 010 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
